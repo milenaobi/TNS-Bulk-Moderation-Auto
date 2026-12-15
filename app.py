@@ -243,7 +243,7 @@ with tab2:
                 batch_latency_ms = int((time.perf_counter() - start_time) * 1000)
                 st.session_state.last_latency_ms = batch_latency_ms
 
-                               decisions, peak_scores, flags = [], [], []
+                decisions, peak_scores, flags = [], [], []
                 for r in out.results:
                     s = r.category_scores.model_dump()
                     top_k = max(s, key=s.get)
