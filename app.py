@@ -183,7 +183,7 @@ with tab1:
 
                 top_cat = df.iloc[0]["Policy Taxonomy"]
                 top_val = df.iloc[0]["Risk Score"]
-                action = route_decision(top_val, res.flagged)
+                action = route_decision(top_val)
 
                 c1, c2, c3, c4 = st.columns(4)
                 c1.metric("Routing Action", action)
@@ -248,7 +248,7 @@ with tab2:
                     s = r.category_scores.model_dump()
                     top_k = max(s, key=s.get)
                     top_v = s[top_k]
-                    decisions.append(route_decision(top_v, r.flagged))
+                    decisions.append(route_decision(top_v))
                     peak_scores.append(round(top_v, 4))
                     flags.append(top_k)
 
