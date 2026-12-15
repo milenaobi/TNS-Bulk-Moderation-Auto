@@ -8,7 +8,7 @@ st.set_page_config(
     page_title="Trust & Safety Operations Engine | Milena Obilinovic",
     page_icon="🛡️",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed"
 )
 
 # 2. Clean Light-Mode SaaS Styling (Stripe / Deel Inspired)
@@ -80,8 +80,8 @@ st.markdown("""
         border-radius: 10px;
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
-    div[data-testid="stMetricLabel"] { color: #64748B; font-size: 0.82rem; }
-    div[data-testid="stMetricValue"] { color: #0F172A; font-weight: 700; }
+        div[data-testid="stMetricLabel"] p { font-size: 0.9rem !important; color: #64748B; }
+    div[data-testid="stMetricValue"] div { font-size: 1.55rem !important; color: #0F172A; font-weight: 700; }
 
     .stButton > button[kind="primary"] {
         background-color: #2563EB;
@@ -185,11 +185,12 @@ with tab1:
                 top_val = df.iloc[0]["Risk Score"]
                 action = route_decision(top_val)
 
-                c1, c2, c3, c4 = st.columns(4)
-                c1.metric("Routing Action", action)
-                c2.metric("Peak Risk Score", f"{top_val:.3f}")
-                c3.metric("Primary Trigger", top_cat)
-                c4.metric("API Latency", f"{latency_ms} ms")
+                r1_c1, r1_c2 = st.columns(2)
+                r1_c1.metric("Routing Action", action)
+                r1_c2.metric("Peak Risk Score", f"{top_val:.3f}")
+                r2_c1, r2_c2 = st.columns(2)
+                r2_c1.metric("Primary Trigger", top_cat)
+                r2_c2.metric("API Latency", f"{latency_ms} ms")
 
                 st.dataframe(
                     df.head(6),
