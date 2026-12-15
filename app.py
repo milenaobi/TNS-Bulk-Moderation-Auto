@@ -140,8 +140,8 @@ if not api_key:
 
 client = OpenAI(api_key=api_key)
 
-def route_decision(score, flagged):
-    if flagged or score >= block_gate:
+def route_decision(score):
+    if score >= block_gate:
         return "🔴 Auto-Block"
     elif score >= review_gate:
         return "🟡 Human Review"
