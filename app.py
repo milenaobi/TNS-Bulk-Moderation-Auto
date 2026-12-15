@@ -270,7 +270,5 @@ with tab2:
                 k5.metric("Batch Latency", f"{batch_latency_ms} ms")
 
                 st.dataframe(batch_df, use_container_width=True, hide_index=True)
-
                 export_csv = batch_df.to_csv(index=False).encode("utf-8")
-                st.download_button("⬇️ Export Triaged Audit Log (CSV)", export_csv, "tns_audit_log.csv", "text/csv")
-audit_log.csv", "text/csv")
+                st.download_button("Download Triaged CSV", export_csv, "audit_log.csv", "text/csv")
