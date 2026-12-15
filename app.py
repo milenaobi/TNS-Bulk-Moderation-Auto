@@ -243,7 +243,7 @@ with tab2:
                 batch_latency_ms = int((time.perf_counter() - start_time) * 1000)
                 st.session_state.last_latency_ms = batch_latency_ms
 
-                decisions, peak_scores, flags = [], [], []
+                               decisions, peak_scores, flags = [], [], []
                 for r in out.results:
                     s = r.category_scores.model_dump()
                     top_k = max(s, key=s.get)
@@ -251,20 +251,26 @@ with tab2:
                     decisions.append(route_decision(top_v, r.flagged))
                     peak_scores.append(round(top_v, 4))
                     flags.append(top_k)
+
                 batch_df["Routing Action"] = decisions
                 batch_df["Peak Score"] = peak_scores
-                batch_df["Top Policy Flag"] = flags            
+                batch_df["Top Policy Flag"] = flags
+
                 total_items = len(batch_df)
-auto_handled = sum("Auto-" in d for d in decisions)
-human_escalated = sum("Human Review" in d for d in decisions)
-deflection_pct = (auto_handled / total_items) * 100
-mins_saved = auto_handled * avg_review_mins
-k1, k2, k3, k4, k5 = st.columns(5)
-k1.metric("Tickets Audited", total_items)
-k2.metric("Automation Deflection", f"{deflection_pct:.0f}%")
-k3.metric("Human Escalations", human_escalated)
-k4.metric("Manual Time Saved", f"{mins_saved} mins")
-k5.metric("Batch Latency", f"{batch_latency_ms} ms")
-st.dataframe(batch_df, use_container_width=True, hide_index=True)
-export_csv = batch_df.to_csv(index=False).encode("utf-8")
-st.download_button("⬇️ Export Triaged Audit Log (CSV)", export_csv, "tns_audit_log.csv", "text/csv")
+                auto_handled = sum("Auto-" in d for d in decisions)
+                human_escalated = sum("Human Review" in d for d in decisions)
+                deflection_pct = (auto_handled / total_items) * 100
+                mins_saved = auto_handled * avg_review_mins
+
+                k1, k2, k3, k4, k5 = st.columns(5)
+                k1.metric("Tickets Audited", total_items)
+                k2.metric("Automation Deflection", f"{deflection_pct:.0f}%")
+                k3.metric("Human Escalations", human_escalated)
+                k4.metric("Manual Time Saved", f"{mins_saved} mins")
+                k5.metric("Batch Latency", f"{batch_latency_ms} ms")
+
+                st.dataframe(batch_df, use_container_width=True, hide_index=True)
+
+                export_csv = batch_df.to_csv(index=False).encode("utf-8")
+                st.download_button("⬇️ Export Triaged Audit Log (CSV)", export_csv, "tns_audit_log.csv", "text/csv")
+audit_log.csv", "text/csv")
