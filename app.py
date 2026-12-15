@@ -251,10 +251,10 @@ with tab2:
                     decisions.append(route_decision(top_v, r.flagged))
                     peak_scores.append(round(top_v, 4))
                     flags.append(top_k)
-
                 batch_df["Routing Action"] = decisions
                 batch_df["Peak Score"] = peak_scores
-batch_df["Top Policy Flag"] = flags
+                batch_df["Top Policy Flag"] = flags
+                
 total_items = len(batch_df)
 auto_handled = sum("Auto-" in d for d in decisions)
 human_escalated = sum("Human Review" in d for d in decisions)
