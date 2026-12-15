@@ -253,9 +253,8 @@ with tab2:
                     flags.append(top_k)
                 batch_df["Routing Action"] = decisions
                 batch_df["Peak Score"] = peak_scores
-                batch_df["Top Policy Flag"] = flags
-                
-total_items = len(batch_df)
+                batch_df["Top Policy Flag"] = flags            
+                total_items = len(batch_df)
 auto_handled = sum("Auto-" in d for d in decisions)
 human_escalated = sum("Human Review" in d for d in decisions)
 deflection_pct = (auto_handled / total_items) * 100
